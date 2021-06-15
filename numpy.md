@@ -64,6 +64,60 @@ np.random.uniform(1.0, 3.0, size(4,5))
 np.random.normal(size=(3, 4))
 ```
 
+### 인덱싱
+```
+#2차원 배열
+x[0,2]
+x[1, -1]
+# 3차원 배열
+x[1, 2, 3]
+```
+
+### 슬라이싱 차원이 바뀌지 않는다
+```
+x[start:end:term]
+# 2차원
+x[:, :2]
+```
+
+### ndarray 데이터 형태 변경하기
+### ravel 복사본을 생성하지 않고 그값을 사용
+```
+x = np.arange(10).reshape(3, 5)
+np.ravel(x) # 일차원 벡터로 변경
+x.rabel()
+
+temp = x.rabel()
+temp[0] = 100 # temp 값과 x 값 모두 변경
+
+#order c:행 F: 열
+x.rabel(order='F')
+```
+
+### flatten 복사본을 만들어서 사용
+```
+x = np.arange(15).reshape(3,5)
+temp = x.flattern()
+temp[0] = 100 # temp 만 바뀜
+#order c:행 F: 열
+x.rabel(order='F')
+```
+
+### reshape
+```
+x = np.arange(36)
+print(x.shape)
+print(x.ndim)
+
+x.reshape(6,6) # 값의 곱이 원래의 크기와 같아야한다
+x.reshape(6, -1) #첫번째 행만 결정 나머지는 알아서
+```
+
+
+
+
+
+
 
 
 
